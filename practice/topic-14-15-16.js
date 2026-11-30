@@ -106,7 +106,7 @@
 {
   function removeItem(cart, name) { 
 
-  return cart.filter((cart) => cart !== name); }
+  return cart.filter((element) => element !== name); }
 
   const cart = ["кава", "чай", "торт"];
   const newCart = removeItem(cart, "чай");
@@ -233,9 +233,9 @@
     { name: "Чай", price: 45 },
   ];
 
-  const product = products.filter( ({ price }) => (price ?? 0) >= 50 ).map( ({name}) => name ).join(", ");
+  const productNames = products.filter( ({ price }) => (price ?? 0) >= 50 ).map( ({name}) => name ).join(", ");
 
-  console.log(product)
+  console.log(productNames)
 }
 
 // ===== 4.2 · Категорії з «іншим» — ✅ пройдено
