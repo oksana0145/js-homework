@@ -25,8 +25,10 @@ const movies = [
     },
 ]
 
-const movieList = document.getElementById("movie-list")
+const titleListName = document.getElementById("titleName");
+titleListName.textContent = `All movies: ${movies.length}`;
 
+const movieList = document.getElementById("movie-list")
 
 // це була початкова версія,  виконати завдання через for of. 
 //на занятті ми це зробили через forEach, тому вирішила його також тут написати 
