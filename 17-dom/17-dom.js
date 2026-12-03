@@ -48,6 +48,10 @@ function renderMovies() {
 
   movies.forEach((movie) => {
     const elementList = document.createElement("li");
+    applyCardStyles(elementList);
+    elementList.addEventListener("click", () => {
+      markWatched(elementList);
+    });
     elementList.setAttribute("data-id", movie.id);
     elementList.textContent = `${movie.title}, ${movie.year}`;
     movieList.append(elementList);
@@ -97,3 +101,26 @@ clearButton.addEventListener("click", () => {
   const searchMovieList = document.querySelector("#search-result");
   searchMovieList.textContent = "";
 });
+
+function applyCardStyles(card) {
+  Object.assign(card.style, {
+    backgroundColor: "lightpink",
+    borderRadius: "25px",
+    padding: "10px",
+    margin: "5px",
+    cursor: "pointer",
+  });
+}
+
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+}
+
+const themeButton = document.getElementById("theme");
+themeButton.addEventListener("click", () => {
+  toggleTheme();
+});
+
+function markWatched(card) {
+  card.classList.toggle("watched");
+}
