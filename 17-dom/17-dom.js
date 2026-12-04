@@ -26,20 +26,9 @@ const movies = [
 ];
 
 const titleListName = document.getElementById("title-name");
-titleListName.textContent = `All movies: ${movies.length}`;
+ titleListName.textContent = `All movies: ${movies.length}`;
 
 const movieList = document.getElementById("movie-list");
-
-// це була початкова версія,  виконати завдання через for of.
-//на занятті ми це зробили через forEach, тому вирішила його також тут написати
-
-// for (const movie of movies) {
-//     const element = document.createElement("li")
-//     element.textContent = `${movie.title}, ${movie.year}`
-//     movieList.appendChild(element)
-// };
-
-// варіант 2, через метод масиву forEach
 
 document.title = `All movies: ${movies.length}`;
 
@@ -58,6 +47,7 @@ function renderMovies() {
     elementList.setAttribute("data-id", movie.id);
     elementList.textContent = `${movie.title}, ${movie.year}`;
     movieList.append(elementList);
+    
   });
 }
 
@@ -66,14 +56,18 @@ const addMovieButton = document.getElementById("add-button");
 
 addMovieButton.addEventListener("click", () => {
   console.log(document.querySelectorAll("#movie-list li").length);
-  const newMovie = {
-    id: movies.length + 1,
-    title: movieNameInput.value,
-    year: "Рік не вказано",
-    watched: false,
-  };
-  movies.push(newMovie);
+  if (!(movieNameInput.value.trim() === "")) {
+    const newMovie = {
+      id: movies.length + 1,
+      title: movieNameInput.value.trim(),
+      year: "Рік не вказано",
+      watched: false,
+    };
+    movies.push(newMovie);
+  }
   renderMovies();
+  document.title = `All movies: ${movies.length}`;
+  titleListName.textContent = `All movies: ${movies.length}`;
   console.log(document.querySelectorAll("#movie-list li").length);
 });
 
@@ -101,8 +95,8 @@ movieSearchButton.addEventListener("click", () => {
 
 const clearButton = document.getElementById("clear-button");
 clearButton.addEventListener("click", () => {
-  const searchMovieList = document.querySelector("#search-result");
-  searchMovieList.textContent = "";
+  const clearMovieList = document.querySelector("#movie-list");
+  clearMovieList.textContent = "";
 });
 
 function applyCardStyles(card) {
