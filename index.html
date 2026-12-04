@@ -1,17 +1,27 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>JavaScript</title>
-    <link rel="stylesheet" href="./style.css">
-</head>
-<body>
-    <div id="app"> 
-        <h1 id="titleName"></h1>
-        <ul id="movie-list"></ul>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <h1 id="title-name"></h1>
+      <input id="movie-input" />
+      <button id="add-button">Додати</button>
+
+      <div id="search">
+        <input id="search-input" />
+        <button id="search-button">Знайти</button>
+        <ul id="search-result"></ul>
+      </div>
+
+      <button id="clear-button">Очистити</button>
+
+      <ul id="movie-list"></ul>
     </div>
     <script type="module" src="./script.js"></script>
-</body>
+  </body>
 </html>
-
