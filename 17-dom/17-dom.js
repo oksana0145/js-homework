@@ -48,9 +48,12 @@ function renderMovies() {
 
   movies.forEach((movie) => {
     const elementList = document.createElement("li");
+    if (movie.watched === true) {
+      elementList.classList.add("watched")
+    };
     applyCardStyles(elementList);
     elementList.addEventListener("click", () => {
-      markWatched(elementList);
+      markWatched(elementList, movie);
     });
     elementList.setAttribute("data-id", movie.id);
     elementList.textContent = `${movie.title}, ${movie.year}`;
@@ -121,6 +124,7 @@ themeButton.addEventListener("click", () => {
   toggleTheme();
 });
 
-function markWatched(card) {
+function markWatched(card, movie) {
   card.classList.toggle("watched");
+  movie.watched = !movie.watched;
 }
