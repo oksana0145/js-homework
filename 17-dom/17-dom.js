@@ -25,8 +25,15 @@ const movies = [
   },
 ];
 
+document.body.classList.add("light");
 const titleListName = document.getElementById("title-name");
- titleListName.textContent = `All movies: ${movies.length}`;
+
+function movieCounter() {
+  const watchedMovie = movies.filter((movie) => movie.watched).length;
+  titleListName.textContent = `Переглянуто ${watchedMovie} з ${movies.length}`;
+}
+
+movieCounter();
 
 const movieList = document.getElementById("movie-list");
 
@@ -37,17 +44,17 @@ function renderMovies() {
 
   movies.forEach((movie) => {
     const elementList = document.createElement("li");
-    if (movie.watched === true) {
-      elementList.classList.add("watched")
-    };
-    applyCardStyles(elementList);
+    if (movie.watched) {
+      elementList.classList.add("watched");
+    }
+    // applyCardStyles(elementList);
+    elementList.classList.add("movie-card");
     elementList.addEventListener("click", () => {
       markWatched(elementList, movie);
     });
     elementList.setAttribute("data-id", movie.id);
     elementList.textContent = `${movie.title}, ${movie.year}`;
     movieList.append(elementList);
-    
   });
 }
 
@@ -67,7 +74,7 @@ addMovieButton.addEventListener("click", () => {
   }
   renderMovies();
   document.title = `All movies: ${movies.length}`;
-  titleListName.textContent = `All movies: ${movies.length}`;
+  movieCounter();
   console.log(document.querySelectorAll("#movie-list li").length);
 });
 
@@ -77,7 +84,7 @@ const movieSearchInput = document.getElementById("search-input");
 const movieSearchButton = document.getElementById("search-button");
 const movieSearchList = document.getElementById("search-result");
 
-movieSearchButton.addEventListener("click", () => {
+function searchFilterMovies() {
   const searchMovie = movies.filter((movie) =>
     movie.title.toLowerCase().includes(movieSearchInput.value.toLowerCase()),
   );
@@ -87,11 +94,15 @@ movieSearchButton.addEventListener("click", () => {
     movieSearchList.textContent = "";
     searchMovie.forEach((movie) => {
       const resultSearchMovie = document.createElement("li");
+      resultSearchMovie.classList.add("movie-card");
       resultSearchMovie.textContent = `${movie.title}, ${movie.year}`;
       movieSearchList.append(resultSearchMovie);
     });
   }
-});
+}
+
+movieSearchButton.addEventListener("click", searchFilterMovies);
+movieSearchInput.addEventListener("input", searchFilterMovies);
 
 const clearButton = document.getElementById("clear-button");
 clearButton.addEventListener("click", () => {
@@ -99,18 +110,21 @@ clearButton.addEventListener("click", () => {
   clearMovieList.textContent = "";
 });
 
-function applyCardStyles(card) {
-  Object.assign(card.style, {
-    backgroundColor: "lightpink",
-    borderRadius: "25px",
-    padding: "10px",
-    margin: "5px",
-    cursor: "pointer",
-  });
-}
+// закоментувала цю частину коду через те, що всі стилі винесла до css фйайлу
+
+// function applyCardStyles(card) {
+//   Object.assign(card.style, {
+//     backgroundColor: "lightpink",
+//     borderRadius: "25px",
+//     padding: "10px",
+//     margin: "5px",
+//     cursor: "pointer",
+//   });
+// }
 
 function toggleTheme() {
-  document.body.classList.toggle("dark");
+  const isDark = document.body.classList.toggle("dark");
+  document.body.classList.toggle("light", !isDark);
 }
 
 const themeButton = document.getElementById("theme");
@@ -121,4 +135,6 @@ themeButton.addEventListener("click", () => {
 function markWatched(card, movie) {
   card.classList.toggle("watched");
   movie.watched = !movie.watched;
+  movieCounter();
+  console.log(movie.watched);
 }
