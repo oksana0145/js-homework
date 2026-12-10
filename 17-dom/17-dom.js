@@ -37,6 +37,13 @@ function renderMovies() {
 
   movies.forEach((movie) => {
     const elementList = document.createElement("li");
+    if (movie.watched === true) {
+      elementList.classList.add("watched")
+    };
+    applyCardStyles(elementList);
+    elementList.addEventListener("click", () => {
+      markWatched(elementList, movie);
+    });
     elementList.setAttribute("data-id", movie.id);
     elementList.textContent = `${movie.title}, ${movie.year}`;
     movieList.append(elementList);
@@ -91,3 +98,27 @@ clearButton.addEventListener("click", () => {
   const clearMovieList = document.querySelector("#movie-list");
   clearMovieList.textContent = "";
 });
+
+function applyCardStyles(card) {
+  Object.assign(card.style, {
+    backgroundColor: "lightpink",
+    borderRadius: "25px",
+    padding: "10px",
+    margin: "5px",
+    cursor: "pointer",
+  });
+}
+
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+}
+
+const themeButton = document.getElementById("theme");
+themeButton.addEventListener("click", () => {
+  toggleTheme();
+});
+
+function markWatched(card, movie) {
+  card.classList.toggle("watched");
+  movie.watched = !movie.watched;
+}
