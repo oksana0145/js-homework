@@ -11,6 +11,10 @@
   margin: 5px;
   cursor: pointer;
   list-style: none;
+  display: flex;
+}
+.movie-card button:first-of-type {
+  margin-left: auto;
 }
 
 #search-result .movie-card {

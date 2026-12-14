@@ -43,34 +43,83 @@ function renderMovies() {
   movieList.textContent = "";
 
   movies.forEach((movie) => {
+
     const elementList = document.createElement("li");
+
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Видалити";
+    deleteButton.setAttribute("data-action", "delete");
+
+    const watchedButton = document.createElement("button")
+    watchedButton.textContent = "Переглянуто";
+    watchedButton.setAttribute("data-action", "watched");
+
     if (movie.watched) {
       elementList.classList.add("watched");
     }
     // applyCardStyles(elementList);
     elementList.classList.add("movie-card");
-    elementList.addEventListener("click", () => {
-      markWatched(elementList, movie);
-    });
     elementList.setAttribute("data-id", movie.id);
     elementList.textContent = `${movie.title}, ${movie.year}`;
     movieList.append(elementList);
+    elementList.append(watchedButton)
+    elementList.append(deleteButton);
   });
 }
+
+movieList.addEventListener( "click", (event) => {
+
+  const movieCard = event.target.closest("li");
+
+  if (movieCard === null) return;
+  const idDataset = Number(movieCard.dataset.id)
+
+  if (event.target.dataset.action === "delete") {
+
+    console.log(document.querySelectorAll("#movie-list li").length);
+  
+    const movieIndex = movies.findIndex( movie => movie.id === idDataset)
+    
+    if (movieIndex < 0) return;
+
+    movies.splice(movieIndex, 1)
+    movieCounter()
+    renderMovies();
+    document.title = `All movies: ${movies.length}`;
+    console.log(document.querySelectorAll("#movie-list li").length);
+  }
+
+  if (event.target.dataset.action === "watched") {
+  const selectedMovie = movies.find( movie => movie.id === idDataset)
+  
+  if (selectedMovie === undefined) return;
+  markWatched(movieCard, selectedMovie);
+  }
+})
 
 const movieNameInput = document.getElementById("movie-input");
 const addMovieButton = document.getElementById("add-button");
 
 addMovieButton.addEventListener("click", () => {
+
   console.log(document.querySelectorAll("#movie-list li").length);
+
+  let movieId = 0;
+  for (const movie of movies) {
+    if (movie.id > movieId) {
+      movieId = movie.id;
+    }
+  }
+
   if (!(movieNameInput.value.trim() === "")) {
     const newMovie = {
-      id: movies.length + 1,
+      id: movieId + 1,
       title: movieNameInput.value.trim(),
       year: "Рік не вказано",
       watched: false,
     };
     movies.push(newMovie);
+    movieNameInput.value = "";
   }
   renderMovies();
   document.title = `All movies: ${movies.length}`;
@@ -106,8 +155,9 @@ movieSearchInput.addEventListener("input", searchFilterMovies);
 
 const clearButton = document.getElementById("clear-button");
 clearButton.addEventListener("click", () => {
-  const clearMovieList = document.querySelector("#movie-list");
+  const clearMovieList = document.querySelector("#search-result");
   clearMovieList.textContent = "";
+  movieSearchInput.value = "";
 });
 
 // закоментувала цю частину коду через те, що всі стилі винесла до css фйайлу
