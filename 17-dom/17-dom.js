@@ -4,24 +4,32 @@ const movies = [
     title: "Гаррі Поттер та філософський камінь",
     year: 2001,
     watched: false,
+    description:
+      "Хлопчик дізнається, що він чарівник, і починає навчання в Гоґвортсі, де знаходить друзів та відкриває небезпечну таємницю.",
   },
   {
     id: 2,
     title: "Щоденник пам'яті",
     year: 2004,
     watched: false,
+    description:
+      "Ной та Еллі закохуються попри різницю в соціальному становищі. Розлука й роки випробовують їхні почуття, але доля дарує їм нову зустріч.",
   },
   {
     id: 3,
     title: "Сам у дома",
     year: 1990,
     watched: false,
+    description:
+      "Родина випадково залишає Кевіна вдома, вирушивши на свята. Коли будинок обирають двоє грабіжників, хлопчик береться захищати його самотужки.",
   },
   {
     id: 4,
     title: "Ідеальне Різдво для собаки",
     year: 2026,
     watched: false,
+    description:
+      "Несподівана надзвичайна подія розділяє родину Ґосс. Відданий пес Вінстед намагається знову зібрати всіх разом до Різдва.",
   },
 ];
 
@@ -43,65 +51,78 @@ function renderMovies() {
   movieList.textContent = "";
 
   movies.forEach((movie) => {
-
     const elementList = document.createElement("li");
+
+    const movieDetails = document.createElement("a");
+    movieDetails.textContent = "Деталі";
+    movieDetails.setAttribute("data-action", "details");
+    movieDetails.setAttribute("href", "#");
 
     const deleteButton = document.createElement("button");
     deleteButton.textContent = "Видалити";
     deleteButton.setAttribute("data-action", "delete");
 
-    const watchedButton = document.createElement("button")
+    const watchedButton = document.createElement("button");
     watchedButton.textContent = "Переглянуто";
     watchedButton.setAttribute("data-action", "watched");
 
     if (movie.watched) {
       elementList.classList.add("watched");
     }
-    // applyCardStyles(elementList);
+
     elementList.classList.add("movie-card");
     elementList.setAttribute("data-id", movie.id);
     elementList.textContent = `${movie.title}, ${movie.year}`;
     movieList.append(elementList);
-    elementList.append(watchedButton)
+    elementList.append(movieDetails);
+    elementList.append(watchedButton);
     elementList.append(deleteButton);
   });
 }
 
-movieList.addEventListener( "click", (event) => {
-
+movieList.addEventListener("click", (event) => {
   const movieCard = event.target.closest("li");
 
   if (movieCard === null) return;
-  const idDataset = Number(movieCard.dataset.id)
+  const idDataset = Number(movieCard.dataset.id);
+
+  if (event.target.dataset.action === "details") {
+    event.preventDefault();
+    const selectedMovie = movies.find((movie) => movie.id === idDataset);
+    if (selectedMovie === undefined) return;
+    const movieDescription = movieCard.querySelector(".movie-description");
+    if (movieDescription !== null) {
+      movieDescription.remove();
+      return;
+    }
+    const textDetails = document.createElement("p");
+    textDetails.classList.add("movie-description");
+    textDetails.textContent = selectedMovie.description ?? "Деталей немає";
+    event.target.after(textDetails);
+  }
 
   if (event.target.dataset.action === "delete") {
-
     console.log(document.querySelectorAll("#movie-list li").length);
-  
-    const movieIndex = movies.findIndex( movie => movie.id === idDataset)
-    
+    const movieIndex = movies.findIndex((movie) => movie.id === idDataset);
     if (movieIndex < 0) return;
-
-    movies.splice(movieIndex, 1)
-    movieCounter()
+    movies.splice(movieIndex, 1);
+    movieCounter();
     renderMovies();
     document.title = `All movies: ${movies.length}`;
     console.log(document.querySelectorAll("#movie-list li").length);
   }
 
   if (event.target.dataset.action === "watched") {
-  const selectedMovie = movies.find( movie => movie.id === idDataset)
-  
-  if (selectedMovie === undefined) return;
-  markWatched(movieCard, selectedMovie);
+    const selectedMovie = movies.find((movie) => movie.id === idDataset);
+    if (selectedMovie === undefined) return;
+    markWatched(movieCard, selectedMovie);
   }
-})
+});
 
 const movieNameInput = document.getElementById("movie-input");
 const addMovieButton = document.getElementById("add-button");
 
 addMovieButton.addEventListener("click", () => {
-
   console.log(document.querySelectorAll("#movie-list li").length);
 
   let movieId = 0;
@@ -159,18 +180,6 @@ clearButton.addEventListener("click", () => {
   clearMovieList.textContent = "";
   movieSearchInput.value = "";
 });
-
-// закоментувала цю частину коду через те, що всі стилі винесла до css фйайлу
-
-// function applyCardStyles(card) {
-//   Object.assign(card.style, {
-//     backgroundColor: "lightpink",
-//     borderRadius: "25px",
-//     padding: "10px",
-//     margin: "5px",
-//     cursor: "pointer",
-//   });
-// }
 
 function toggleTheme() {
   const isDark = document.body.classList.toggle("dark");

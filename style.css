@@ -9,9 +9,10 @@
   border-radius: 25px;
   padding: 10px;
   margin: 5px;
-  cursor: pointer;
   list-style: none;
   display: flex;
+  align-items: flex-start;
+  gap: 15px;
 }
 .movie-card button:first-of-type {
   margin-left: auto;
