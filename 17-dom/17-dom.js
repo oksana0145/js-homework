@@ -122,7 +122,7 @@ movieList.addEventListener("click", (event) => {
 const movieNameInput = document.getElementById("movie-input");
 const addMovieButton = document.getElementById("add-button");
 
-addMovieButton.addEventListener("click", () => {
+function addMovie() {
   console.log(document.querySelectorAll("#movie-list li").length);
 
   let movieId = 0;
@@ -146,6 +146,15 @@ addMovieButton.addEventListener("click", () => {
   document.title = `All movies: ${movies.length}`;
   movieCounter();
   console.log(document.querySelectorAll("#movie-list li").length);
+}
+
+addMovieButton.addEventListener("click", () => {
+  addMovie();
+});
+
+movieNameInput.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter") return;
+  addMovie();
 });
 
 renderMovies();
@@ -188,6 +197,13 @@ function toggleTheme() {
 
 const themeButton = document.getElementById("theme");
 themeButton.addEventListener("click", () => {
+  toggleTheme();
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.code !== "KeyD") return;
+  if (event.target.matches("input")) return;
+  if (event.repeat) return;
   toggleTheme();
 });
 
