@@ -56,7 +56,7 @@ function renderMovies() {
     const movieDetails = document.createElement("a");
     movieDetails.textContent = "Деталі";
     movieDetails.setAttribute("data-action", "details");
-    movieDetails.setAttribute("href", "#");
+    movieDetails.setAttribute("href", `#movie-description-${movie.id}`);
 
     const deleteButton = document.createElement("button");
     deleteButton.textContent = "Видалити";
@@ -82,11 +82,13 @@ function renderMovies() {
 
 movieList.addEventListener("click", (event) => {
   const movieCard = event.target.closest("li");
+  const actionElement = event.target.closest("[data-action]");
+  if (actionElement === null) return;
 
   if (movieCard === null) return;
   const idDataset = Number(movieCard.dataset.id);
 
-  if (event.target.dataset.action === "details") {
+  if (actionElement.dataset.action === "details") {
     event.preventDefault();
     const selectedMovie = movies.find((movie) => movie.id === idDataset);
     if (selectedMovie === undefined) return;
@@ -96,12 +98,13 @@ movieList.addEventListener("click", (event) => {
       return;
     }
     const textDetails = document.createElement("p");
+    textDetails.id = `movie-description-${selectedMovie.id}`;
     textDetails.classList.add("movie-description");
     textDetails.textContent = selectedMovie.description ?? "Деталей немає";
-    event.target.after(textDetails);
+    actionElement.after(textDetails);
   }
 
-  if (event.target.dataset.action === "delete") {
+  if (actionElement.dataset.action === "delete") {
     console.log(document.querySelectorAll("#movie-list li").length);
     const movieIndex = movies.findIndex((movie) => movie.id === idDataset);
     if (movieIndex < 0) return;
@@ -112,7 +115,7 @@ movieList.addEventListener("click", (event) => {
     console.log(document.querySelectorAll("#movie-list li").length);
   }
 
-  if (event.target.dataset.action === "watched") {
+  if (actionElement.dataset.action === "watched") {
     const selectedMovie = movies.find((movie) => movie.id === idDataset);
     if (selectedMovie === undefined) return;
     markWatched(movieCard, selectedMovie);
