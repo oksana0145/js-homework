@@ -148,9 +148,7 @@ function addMovie() {
   console.log(document.querySelectorAll("#movie-list li").length);
 }
 
-addMovieButton.addEventListener("click", () => {
-  addMovie();
-});
+addMovieButton.addEventListener("click", addMovie);
 
 movieNameInput.addEventListener("keydown", (event) => {
   if (event.key !== "Enter") return;
@@ -196,9 +194,7 @@ function toggleTheme() {
 }
 
 const themeButton = document.getElementById("theme");
-themeButton.addEventListener("click", () => {
-  toggleTheme();
-});
+themeButton.addEventListener("click", toggleTheme);
 
 document.addEventListener("keydown", (event) => {
   if (event.code !== "KeyD") return;
