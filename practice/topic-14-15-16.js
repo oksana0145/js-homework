@@ -4,18 +4,18 @@
 // ===== 1.1 · Назви мають збігатися — ✅ пройдено
 // Мій прогноз: Оксана | 25 | undefined
 //   const user = { name: "Оксана", age: 25 };
-//   
+//
 //   const { age, name } = user;
 //   console.log(name);
 //   console.log(age);
-//   
+//
 //   const { nmae } = user;
 //   console.log(nmae);
 
 // ===== 1.2 · Коли спрацьовує значення за замовчуванням — ✅ пройдено
 // Мій прогноз: 0 | 10
 //   const { count = 5, size = 10 } = { count: 0 };
-//   
+//
 //   console.log(count);
 //   console.log(size);
 
@@ -24,15 +24,15 @@
 //   const [a, , c] = ["x", "y", "z"];
 //   console.log(a);
 //   console.log(c);
-//   
+//
 //   const [p, q = "нема"] = ["тільки"];
 //   console.log(p);
 //   console.log(q);
 
 // ===== 1.4 · Кнопка з налаштуваннями — ✅ пройдено
 {
-  function createButton({ text, color = "pink", size = "m" }) { 
-  return `${text}: ${color}, ${size}`; 
+  function createButton({ text, color = "pink", size = "m" }) {
+    return `${text}: ${color}, ${size}`;
   }
 
   console.log(createButton({ text: "OK" }));
@@ -56,7 +56,7 @@
 // ===== 1.6 · Функція повертає кілька значень — ✅ пройдено
 {
   function getRange(nums) {
-  return {min: Math.min(...nums), max: Math.max(...nums)};
+    return { min: Math.min(...nums), max: Math.max(...nums) };
   }
 
   const { min, max } = getRange([5, 1, 9]);
@@ -67,10 +67,10 @@
 // ===== 2.1 · Порядок у spread — ✅ пройдено
 // Мій прогноз: dark | light
 //   const base = { theme: "light", size: "m" };
-//   
+//
 //   const first = { ...base, theme: "dark" };
 //   const second = { theme: "dark", ...base };
-//   
+//
 //   console.log(first.theme);
 //   console.log(second.theme);
 
@@ -92,8 +92,10 @@
     { id: 2, title: "Домашка", done: false },
   ];
 
-  function complete(tasks, id) { return tasks.map
-  ((task) => task.id === id ? { ...task, done: true} : task); 
+  function complete(tasks, id) {
+    return tasks.map((task) =>
+      task.id === id ? { ...task, done: true } : task,
+    );
   }
 
   const updated = complete(tasks, 2);
@@ -104,9 +106,9 @@
 
 // ===== 2.4 · Видалити без змін оригіналу — ✅ пройдено
 {
-  function removeItem(cart, name) { 
-
-  return cart.filter((element) => element !== name); }
+  function removeItem(cart, name) {
+    return cart.filter((element) => element !== name);
+  }
 
   const cart = ["кава", "чай", "торт"];
   const newCart = removeItem(cart, "чай");
@@ -120,9 +122,9 @@
   const user = { name: "Оля", hobbies: ["читання", "йога"] };
 
   const updated = {
-  ...user,
-  hobbies: [...user.hobbies, "біг"],
-   };
+    ...user,
+    hobbies: [...user.hobbies, "біг"],
+  };
 
   console.log(user.hobbies.length);
   console.log(updated.hobbies);
@@ -130,9 +132,9 @@
 
 // ===== 2.6 · Привітати всіх — ✅ пройдено
 {
-  function greetAll(greeting, ...names) { 
-  return names.map((name) => `${greeting}, ${name}!`).join(" ");
-   }
+  function greetAll(greeting, ...names) {
+    return names.map((name) => `${greeting}, ${name}!`).join(" ");
+  }
 
   console.log(greetAll("Привіт", "Оля", "Іван"));
 }
@@ -141,14 +143,14 @@
 // Мій прогноз: 2
 //   const a = { tags: ["js"] };
 //   const b = { ...a };
-//   
+//
 //   b.tags.push("css");
 //   console.log(a.tags.length);
 
 // ===== 3.1 · Безпечний доступ — ✅ пройдено
 // Мій прогноз: undefined | undefined | 3
 //   const user = { name: "Оля" };
-//   
+//
 //   console.log(user.address);
 //   console.log(user.address?.city);
 //   console.log(user.name?.length);
@@ -158,7 +160,7 @@
 //   const count = 0;
 //   console.log(count || 10);
 //   console.log(count ?? 10);
-//   
+//
 //   const name = "";
 //   console.log(name || "Гість");
 //   console.log(name ?? "Гість");
@@ -166,7 +168,7 @@
 // ===== 3.3 · Місто або нічого — ✅ пройдено
 {
   function getCity(user) {
-  return user.address?.city ?? "Місто не вказане"
+    return user.address?.city ?? "Місто не вказане";
   }
 
   console.log(getCity({ name: "Оля", address: { city: "Львів" } }));
@@ -210,7 +212,7 @@
     { name: "Марта", address: { city: "Київ" } },
   ];
 
-  console.log(users.map( (user) => user.address?.city ?? "невідомо").join(", "));
+  console.log(users.map((user) => user.address?.city ?? "невідомо").join(", "));
 }
 
 // ===== 3.7 · Глибоко вкладене (бонус) — ✅ пройдено
@@ -221,7 +223,10 @@
   ];
 
   for (const order of orders) {
-  console.log(`${order.id}: ${order.customer?.address?.city ?? "без адреси"}`)}
+    console.log(
+      `${order.id}: ${order.customer?.address?.city ?? "без адреси"}`,
+    );
+  }
 }
 
 // ===== 4.1 · Дорожчі за 50 — ✅ пройдено
@@ -233,9 +238,12 @@
     { name: "Чай", price: 45 },
   ];
 
-  const productNames = products.filter( ({ price }) => (price ?? 0) >= 50 ).map( ({name}) => name ).join(", ");
+  const productNames = products
+    .filter(({ price }) => (price ?? 0) >= 50)
+    .map(({ name }) => name)
+    .join(", ");
 
-  console.log(productNames)
+  console.log(productNames);
 }
 
 // ===== 4.2 · Категорії з «іншим» — ✅ пройдено
@@ -247,13 +255,13 @@
     { name: "Чай", category: "напої" },
   ];
 
-  const counts = products.reduce((acc, product) => { 
-  const key = (product.category ?? "інше");
-  if (acc[key] === undefined) {
-  acc[key] = 0;
-  }
-  acc[key]++
-  return acc
+  const counts = products.reduce((acc, product) => {
+    const key = product.category ?? "інше";
+    if (acc[key] === undefined) {
+      acc[key] = 0;
+    }
+    acc[key]++;
+    return acc;
   }, {});
 
   console.log(counts["напої"]);
@@ -267,9 +275,11 @@
     { id: 2, done: false },
   ];
 
-  function toggle(tasks, id) { 
-  return tasks.map( (task) => task.id === id ? {...task, done: !task.done } : task )
-   };
+  function toggle(tasks, id) {
+    return tasks.map((task) =>
+      task.id === id ? { ...task, done: !task.done } : task,
+    );
+  }
 
   const updated = toggle(tasks, 1);
 
@@ -279,14 +289,16 @@
 
 // ===== 4.4 · Статистика (бонус) — ✅ пройдено
 {
-  function stats(...nums) { 
-  return {
-  min: Math.min(...nums), 
-  max: Math.max(...nums), 
-  avg: nums.reduce( (sum, number) => {
-  return (sum + number) 
-  }, 0 ) / nums.length
-  }};
+  function stats(...nums) {
+    return {
+      min: Math.min(...nums),
+      max: Math.max(...nums),
+      avg:
+        nums.reduce((sum, number) => {
+          return sum + number;
+        }, 0) / nums.length,
+    };
+  }
 
   const { min, max, avg } = stats(4, 8, 6);
 

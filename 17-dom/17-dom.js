@@ -47,10 +47,18 @@ const movieList = document.getElementById("movie-list");
 
 document.title = `All movies: ${movies.length}`;
 
-function renderMovies() {
+function renderMovies(query = "") {
   movieList.textContent = "";
 
-  movies.forEach((movie) => {
+  const searchMovie = movies.filter((movie) =>
+    movie.title.toLowerCase().includes(query.trim().toLowerCase()),
+  );
+
+  if (searchMovie.length === 0) {
+    movieList.textContent = "Нічого не знайдено";
+    return;
+  }
+  searchMovie.forEach((movie) => {
     const elementList = document.createElement("li");
 
     const movieDetails = document.createElement("a");
@@ -136,8 +144,10 @@ function addMovie() {
   }
 
   if (!(movieNameInput.value.trim() === "")) {
+    const nextId = Math.max(0, ...movies.map((movie) => movie.id)) + 1;
+
     const newMovie = {
-      id: movieId + 1,
+      id: nextId,
       title: movieNameInput.value.trim(),
       year: "Рік не вказано",
       watched: false,
@@ -164,25 +174,12 @@ const movieSearchInput = document.getElementById("search-input");
 const movieSearchButton = document.getElementById("search-button");
 const movieSearchList = document.getElementById("search-result");
 
-function searchFilterMovies() {
-  const searchMovie = movies.filter((movie) =>
-    movie.title.toLowerCase().includes(movieSearchInput.value.toLowerCase()),
-  );
-  if (searchMovie.length === 0) {
-    movieSearchList.textContent = "Нічого не знайдено";
-  } else {
-    movieSearchList.textContent = "";
-    searchMovie.forEach((movie) => {
-      const resultSearchMovie = document.createElement("li");
-      resultSearchMovie.classList.add("movie-card");
-      resultSearchMovie.textContent = `${movie.title}, ${movie.year}`;
-      movieSearchList.append(resultSearchMovie);
-    });
-  }
-}
-
-movieSearchButton.addEventListener("click", searchFilterMovies);
-movieSearchInput.addEventListener("input", searchFilterMovies);
+movieSearchButton.addEventListener("click", () =>
+  renderMovies(movieSearchInput.value),
+);
+movieSearchInput.addEventListener("input", () => {
+  renderMovies(movieSearchInput.value);
+});
 
 const clearButton = document.getElementById("clear-button");
 clearButton.addEventListener("click", () => {
