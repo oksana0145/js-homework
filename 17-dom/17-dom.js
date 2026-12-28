@@ -136,13 +136,6 @@ const addMovieButton = document.getElementById("add-button");
 function addMovie() {
   console.log(document.querySelectorAll("#movie-list li").length);
 
-  let movieId = 0;
-  for (const movie of movies) {
-    if (movie.id > movieId) {
-      movieId = movie.id;
-    }
-  }
-
   if (!(movieNameInput.value.trim() === "")) {
     const nextId = Math.max(0, ...movies.map((movie) => movie.id)) + 1;
 
@@ -186,6 +179,7 @@ clearButton.addEventListener("click", () => {
   const clearMovieList = document.querySelector("#search-result");
   clearMovieList.textContent = "";
   movieSearchInput.value = "";
+  renderMovies();
 });
 
 function toggleTheme() {
