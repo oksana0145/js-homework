@@ -10,8 +10,31 @@
     <div id="app">
       <button id="theme">Тема</button>
       <h1 id="title-name"></h1>
-      <input id="movie-input" />
-      <button id="add-button">Додати</button>
+
+      <form id="addMovieForm">
+        <label for="movie-input">Назва фільму</label>
+        <input id="movie-input" type="text" name="movieName" />
+        <p id="error-movie-input"></p>
+
+        <label for="year-input">Рік випуску</label>
+        <input id="year-input" type="number" name="movieYear" />
+        <p id="error-movie-year"></p>
+
+        <label for="movie-genre">Жанр фільму</label>
+        <select id="movie-genre" name="movieGenre">
+          <option value="drama">Драма</option>
+          <option value="comedy">Комедія</option>
+          <option value="fantasy">Фантастика</option>
+        </select>
+
+        <input id="movie-watched" name="movieWatched" type="checkbox" />
+        <label for="movie-watched">Вже переглянуто</label>
+
+        <label for="movie-description">Опис фільму</label>
+        <textarea id="movie-description" name="movieDescription"></textarea>
+
+        <button id="add-button">Додати</button>
+      </form>
 
       <div id="search">
         <input id="search-input" />
