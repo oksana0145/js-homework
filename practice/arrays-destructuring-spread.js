@@ -297,7 +297,7 @@
 }
 
 // ===== 3.6 · Задачі за статусом — ✅ пройдено
-console.log("   3.6")
+console.log("   3.6");
 {
   const tasks = [
     { title: "Теорія", status: "done" },
@@ -308,9 +308,9 @@ console.log("   3.6")
 
   const grouped = tasks.reduce((acc, task) => {
     if (!(task.status in acc)) {
-      acc[task.status] = []
-    } 
-    
+      acc[task.status] = [];
+    }
+
     acc[task.status].push(task);
     return acc;
   }, {});
@@ -329,7 +329,7 @@ console.log("   3.6")
 }
 
 // ===== 3.8 · Сума за категоріями (бонус) — ✅ пройдено
-console.log("   3.8")
+console.log("   3.8");
 {
   const purchases = [
     { category: "їжа", price: 120 },
@@ -337,14 +337,14 @@ console.log("   3.8")
     { category: "їжа", price: 80 },
   ];
 
- const totals = purchases.reduce((total, product) => { 
-  if (!(product.category in total)) {
-    total[product.category] = 0;
-  }
+  const totals = purchases.reduce((total, product) => {
+    if (!(product.category in total)) {
+      total[product.category] = 0;
+    }
 
-  total[product.category]  += product["price"]
-  return total
-  }, {})
+    total[product.category] += product["price"];
+    return total;
+  }, {});
 
   console.log(totals["їжа"]);
   console.log(totals["напої"]);

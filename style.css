@@ -1,8 +1,32 @@
+.light {
+  background-color: #c4bcb0;
+  color: #2c365a;
+}
+
+.movie-card {
+  background-color: #eee8df;
+  color: #2c365a;
+  border-radius: 25px;
+  padding: 10px;
+  margin: 5px;
+  cursor: pointer;
+  list-style: none;
+}
+
+#search-result .movie-card {
+  width: fit-content;
+}
+
 .dark {
-background-color: gray;
-color:#38251B;
+  background-color: #918c8f;
+  color: #351e28;
+}
+
+.dark .movie-card {
+  background-color: #e0c7d7;
+  color: #351e28;
 }
 
 .watched {
-text-decoration: line-through;
+  text-decoration: line-through;
 }
