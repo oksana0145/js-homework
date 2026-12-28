@@ -119,42 +119,6 @@ movieList.addEventListener("click", (event) => {
   }
 });
 
-const movieNameInput = document.getElementById("movie-input");
-const addMovieButton = document.getElementById("add-button");
-
-function addMovie() {
-  console.log(document.querySelectorAll("#movie-list li").length);
-
-  let movieId = 0;
-  for (const movie of movies) {
-    if (movie.id > movieId) {
-      movieId = movie.id;
-    }
-  }
-
-  if (!(movieNameInput.value.trim() === "")) {
-    const newMovie = {
-      id: movieId + 1,
-      title: movieNameInput.value.trim(),
-      year: "Рік не вказано",
-      watched: false,
-    };
-    movies.push(newMovie);
-    movieNameInput.value = "";
-  }
-  renderMovies();
-  document.title = `All movies: ${movies.length}`;
-  movieCounter();
-  console.log(document.querySelectorAll("#movie-list li").length);
-}
-
-addMovieButton.addEventListener("click", addMovie);
-
-movieNameInput.addEventListener("keydown", (event) => {
-  if (event.key !== "Enter") return;
-  addMovie();
-});
-
 renderMovies();
 
 const movieSearchInput = document.getElementById("search-input");
@@ -198,7 +162,7 @@ themeButton.addEventListener("click", toggleTheme);
 
 document.addEventListener("keydown", (event) => {
   if (event.code !== "KeyD") return;
-  if (event.target.matches("input")) return;
+  if (event.target.matches("input, textarea")) return;
   if (event.repeat) return;
   toggleTheme();
 });
@@ -209,3 +173,53 @@ function markWatched(card, movie) {
   movieCounter();
   console.log(movie.watched);
 }
+
+const addMovieForm = document.getElementById("addMovieForm");
+
+addMovieForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const nextId = Math.max(0, ...movies.map((movie) => movie.id)) + 1;
+
+  console.log(document.querySelectorAll("#movie-list li").length);
+
+  const movieName = addMovieForm.elements.movieName.value;
+  const movieYear = Number(addMovieForm.elements.movieYear.value);
+  const movieGenre = addMovieForm.elements.movieGenre.value;
+  const movieWatched = addMovieForm.elements.movieWatched.checked;
+  const movieDescription = addMovieForm.elements.movieDescription.value;
+
+  const errorMovieInput = document.getElementById("error-movie-input");
+  const errorMovieYear = document.getElementById("error-movie-year");
+
+  let hasError = false;
+
+  errorMovieInput.textContent = "";
+  errorMovieYear.textContent = "";
+
+  if (movieName.trim() === "") {
+    errorMovieInput.textContent = "Введіть назву фільму";
+    hasError = true;
+  }
+
+  if (movieYear < 1900 || movieYear > new Date().getFullYear()) {
+    errorMovieYear.textContent = "Невірно вказаний рік";
+    hasError = true;
+  }
+
+  if (hasError) return;
+
+  const newMovie = {
+    id: nextId,
+    title: movieName,
+    year: movieYear,
+    genre: movieGenre,
+    watched: movieWatched,
+    description: movieDescription,
+  };
+  movies.push(newMovie);
+  renderMovies();
+  document.title = `All movies: ${movies.length}`;
+  movieCounter();
+  console.log(document.querySelectorAll("#movie-list li").length);
+  addMovieForm.reset();
+});
