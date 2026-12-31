@@ -1,37 +1,6 @@
-const movies = [
-  {
-    id: 1,
-    title: "Гаррі Поттер та філософський камінь",
-    year: 2001,
-    watched: false,
-    description:
-      "Хлопчик дізнається, що він чарівник, і починає навчання в Гоґвортсі, де знаходить друзів та відкриває небезпечну таємницю.",
-  },
-  {
-    id: 2,
-    title: "Щоденник пам'яті",
-    year: 2004,
-    watched: false,
-    description:
-      "Ной та Еллі закохуються попри різницю в соціальному становищі. Розлука й роки випробовують їхні почуття, але доля дарує їм нову зустріч.",
-  },
-  {
-    id: 3,
-    title: "Сам у дома",
-    year: 1990,
-    watched: false,
-    description:
-      "Родина випадково залишає Кевіна вдома, вирушивши на свята. Коли будинок обирають двоє грабіжників, хлопчик береться захищати його самотужки.",
-  },
-  {
-    id: 4,
-    title: "Ідеальне Різдво для собаки",
-    year: 2026,
-    watched: false,
-    description:
-      "Несподівана надзвичайна подія розділяє родину Ґосс. Відданий пес Вінстед намагається знову зібрати всіх разом до Різдва.",
-  },
-];
+import movies from "./movies.js";
+import { generateId, formatMovie } from "./helpers.js";
+import { isValidYear } from "./validation.js";
 
 document.body.classList.add("light");
 const titleListName = document.getElementById("title-name");
@@ -80,7 +49,7 @@ function renderMovies(query = "") {
 
     elementList.classList.add("movie-card");
     elementList.setAttribute("data-id", movie.id);
-    elementList.textContent = `${movie.title}, ${movie.year}`;
+    elementList.textContent = formatMovie(movie);
     movieList.append(elementList);
     elementList.append(movieDetails);
     elementList.append(watchedButton);
@@ -177,7 +146,6 @@ const addMovieForm = document.getElementById("addMovieForm");
 
 addMovieForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  const nextId = Math.max(0, ...movies.map((movie) => movie.id)) + 1;
 
   console.log(document.querySelectorAll("#movie-list li").length);
 
@@ -200,7 +168,7 @@ addMovieForm.addEventListener("submit", (event) => {
     hasError = true;
   }
 
-  if (movieYear < 1900 || movieYear > new Date().getFullYear()) {
+  if (!isValidYear(movieYear)) {
     errorMovieYear.textContent = "Невірно вказаний рік";
     hasError = true;
   }
@@ -208,7 +176,7 @@ addMovieForm.addEventListener("submit", (event) => {
   if (hasError) return;
 
   const newMovie = {
-    id: nextId,
+    id: generateId(),
     title: movieName,
     year: movieYear,
     genre: movieGenre,
